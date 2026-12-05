@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<!-- ===== SEO / META ===== -->
+<title>Free AI Image Upscaler: Enlarge Photos 2x & 4x | PixelBoost</title>
+<meta name="description" content="PixelBoost is a free AI image upscaler. Enlarge photos 2x or 4x with sharp detail, no sign up, no watermark. 100% private: images are processed in your browser." />
+<!-- CHANGE this canonical URL to your real domain -->
+<link rel="canonical" href="https://www.example.com/" />
+<meta name="theme-color" content="#4F46E5" />
+<meta name="robots" content="index,follow" />
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Free AI Image Upscaler: Enlarge Photos 2x & 4x | PixelBoost" />
+<meta property="og:description" content="Enlarge photos 2x or 4x with AI. No sign up, no watermark, 100% private, processed in your browser." />
+<!-- CHANGE this OG image URL -->
+<meta property="og:image" content="https://www.example.com/og-image.png" />
+<meta property="og:url" content="https://www.example.com/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Free AI Image Upscaler: Enlarge Photos 2x & 4x | PixelBoost" />
+<meta name="twitter:description" content="Enlarge photos 2x or 4x with AI. No sign up, no watermark, 100% private." />
+<meta name="twitter:image" content="https://www.example.com/og-image.png" />
+
+<!-- Inline SVG favicon -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234F46E5'/%3E%3Cstop offset='1' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M9 20l4-5 3 3 3-4 4 6z' fill='white'/%3E%3Ccircle cx='12' cy='11' r='2.2' fill='white'/%3E%3C/svg%3E" />
+
+<!-- Performance preconnects -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+
+<!-- ===== JSON-LD: WebApplication ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PixelBoost",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "description": "Free AI image upscaler that enlarges photos 2x or 4x in the browser with no sign up and no watermark.",
+  "url": "https://www.example.com/",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+
+<!-- ===== JSON-LD: FAQPage (MUST match visible FAQ text) ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Is this image upscaler free?","acceptedAnswer":{"@type":"Answer","text":"Yes. PixelBoost is completely free with no account, no sign up and no watermark. You can upscale as many images as you like."}},
+    {"@type":"Question","name":"Are my images uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. All processing happens locally in your browser using your own device. Your images never leave your device and are never uploaded to any server."}},
+    {"@type":"Question","name":"What is the maximum image size?","acceptedAnswer":{"@type":"Answer","text":"The maximum file size is 10 MB. For AI mode, the input limit is 2000 x 2000 pixels at 2x and 1000 x 1000 pixels at 4x. Classic mode can output up to 8000 x 8000 pixels. Larger images can be auto-resized before processing."}},
+    {"@type":"Question","name":"What is the difference between Fast AI, Best AI and Classic?","acceptedAnswer":{"@type":"Answer","text":"Fast AI uses a lighter ESRGAN model that is quick on most devices. Best AI uses a larger ESRGAN model for more detail but takes longer. Classic uses high-quality resampling plus sharpening with no AI, so it is instant and works offline without downloading a model."}},
+    {"@type":"Question","name":"Does it add a watermark?","acceptedAnswer":{"@type":"Answer","text":"No. PixelBoost never adds a watermark. Your upscaled image is clean and ready to use."}},
+    {"@type":"Question","name":"Why is the first upscale slower?","acceptedAnswer":{"@type":"Answer","text":"The first time you use an AI mode, your browser downloads the AI model (a few megabytes). This only happens once. After that the model is cached and later upscales are much faster."}},
+    {"@type":"Question","name":"Can I upscale photos on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. PixelBoost works on modern phones. For best speed on mobile, use Fast AI mode or 2x, or use Classic mode which is instant."}},
+    {"@type":"Question","name":"Which formats are supported?","acceptedAnswer":{"@type":"Answer","text":"You can upload JPG, JPEG, PNG, WebP, BMP and GIF (first frame only). You can download the result as PNG, JPG or WebP, with transparency preserved for PNG and WebP."}},
+    {"@type":"Question","name":"Can it fix blurry photos?","acceptedAnswer":{"@type":"Answer","text":"AI upscaling can sharpen and reconstruct plausible detail, which often makes slightly blurry or low-resolution photos look clearer. It cannot invent detail that was never captured, so very blurry images have limits."}},
+    {"@type":"Question","name":"Does it work offline?","acceptedAnswer":{"@type":"Answer","text":"After the AI model has loaded once, AI upscaling can run offline. Classic mode works offline from the start because it needs no model download."}}
+  ]
+}
+</script>
+
+<style>
+/* ===== DESIGN SYSTEM / TOKENS ===== */
+:root{
+  --brand:#4F46E5; --brand-2:#06B6D4;
+  --bg:#FAFAFC; --surface:#FFFFFF; --text:#0F172A; --muted:#64748B; --border:#E2E8F0;
+  --success:#10B981; --danger:#EF4444;
+  --radius:16px; --radius-sm:12px;
+  --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(15,23,42,.06);
+  --maxw:1200px;
+  --font-head:"Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body:"Inter", system-ui, -apple-system, sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#0B0F19; --surface:#121826; --text:#E5E7EB; --muted:#94A3B8; --border:#1F2937;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:var(--font-body); font-size:16px; line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:var(--font-head); line-height:1.15; margin:0 0 .5em}
+h1{font-size:clamp(2rem,5vw,3.5rem); font-weight:800; letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3.5vw,2.25rem); font-weight:700; letter-spacing:-.01em}
+h3{font-size:1.15rem; font-weight:700}
+p{margin:0 0 1em}
+a{color:var(--brand); text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%; display:block}
+.container{max-width:var(--maxw); margin:0 auto; padding:0 20px}
+@media(min-width:1024px){.container{padding:0 32px}}
+section{padding:56px 0}
+.muted{color:var(--muted)}
+.center{text-align:center}
+:focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:6px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important; scroll-behavior:auto!important}}
+
+/* ===== BUTTONS ===== */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  font-family:var(--font-body); font-weight:600; font-size:.95rem;
+  padding:11px 18px; border-radius:var(--radius-sm); border:1px solid var(--border);
+  background:var(--surface); color:var(--text); cursor:pointer; transition:all .15s ease;
+}
+.btn:hover{transform:translateY(-1px); box-shadow:var(--shadow)}
+.btn:disabled{opacity:.5; cursor:not-allowed; transform:none; box-shadow:none}
+.btn-primary{
+  background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#fff; border:none;
+}
+.btn-ghost{background:transparent}
+.btn-danger{color:var(--danger); border-color:var(--danger)}
+.btn-lg{padding:15px 26px; font-size:1.05rem; border-radius:14px}
+.btn-block{width:100%}
+
+/* ===== HEADER ===== */
+header.site{
+  position:sticky; top:0; z-index:50;
+  background:color-mix(in srgb, var(--surface) 80%, transparent);
+  backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav{display:flex; align-items:center; justify-content:space-between; height:64px}
+.brand{display:flex; align-items:center; gap:10px; font-family:var(--font-head); font-weight:800; font-size:1.2rem; color:var(--text)}
+.brand:hover{text-decoration:none}
+.brand svg{width:30px; height:30px}
+.nav-links{display:flex; align-items:center; gap:4px}
+.nav-links a{color:var(--muted); font-weight:500; padding:8px 12px; border-radius:8px}
+.nav-links a:hover{color:var(--text); background:var(--bg); text-decoration:none}
+.nav-actions{display:flex; align-items:center; gap:8px}
+.icon-btn{display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:10px; border:1px solid var(--border); background:var(--surface); cursor:pointer; color:var(--text)}
+.icon-btn svg{width:20px; height:20px}
+.hamburger{display:none}
+@media(max-width:860px){
+  .nav-links{
+    position:absolute; top:64px; left:0; right:0; flex-direction:column; align-items:stretch; gap:0;
+    background:var(--surface); border-bottom:1px solid var(--border); padding:8px 16px 16px;
+    transform:translateY(-120%); transition:transform .2s ease; box-shadow:var(--shadow);
+  }
+  .nav-links.open{transform:translateY(0)}
+  .nav-links a{padding:12px 8px}
+  .hamburger{display:inline-flex}
+  .nav-cta-desktop{display:none}
+}
+
+/* ===== AD SLOTS ===== */
+.ad-wrap{display:flex; flex-direction:column; align-items:center; margin:18px auto}
+.ad-label{font-size:10px; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin-bottom:4px}
+.ad-slot{
+  display:flex; align-items:center; justify-content:center;
+  background:var(--bg); border:1px solid var(--border); border-radius:10px; overflow:hidden;
+  width:100%; max-width:100%;
+}
+.ad-slot iframe{border:0; display:block}
+.ad-highlight{box-shadow:0 0 0 2px var(--brand), 0 0 18px rgba(79,70,229,.35); transition:box-shadow .3s}
+.ad-slot .ad-fallback{font-size:.82rem; color:var(--muted); padding:10px 14px; text-align:center}
+
+/* ===== HERO + TOOL ===== */
+.hero{position:relative; overflow:hidden; padding-top:40px}
+.hero::before{
+  content:""; position:absolute; inset:-20% -10% auto -10%; height:520px; z-index:0;
+  background:
+    radial-gradient(540px 300px at 25% 20%, rgba(79,70,229,.16), transparent 70%),
+    radial-gradient(540px 300px at 80% 10%, rgba(6,182,212,.16), transparent 70%);
+  pointer-events:none;
+}
+.hero .container{position:relative; z-index:1}
+.hero-head{max-width:760px; margin:0 auto 10px; text-align:center}
+.hero-sub{font-size:1.1rem; color:var(--muted); max-width:620px; margin:0 auto 18px}
+.trust-row{display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:center; margin-bottom:28px; font-size:.9rem; color:var(--muted)}
+.trust-row span{display:inline-flex; align-items:center; gap:6px}
+.trust-row svg{width:16px; height:16px; color:var(--success)}
+
+.tool-layout{display:grid; grid-template-columns:1fr; gap:22px; align-items:start}
+@media(min-width:960px){.tool-layout{grid-template-columns:minmax(0,1fr) 300px}}
+
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow)}
+.tool-card{padding:22px}
+
+/* Drop zone */
+.dropzone{
+  border:2px dashed var(--border); border-radius:14px; padding:40px 20px; text-align:center;
+  cursor:pointer; transition:border-color .2s, transform .2s, background .2s; background:var(--bg);
+}
+.dropzone:hover{border-color:var(--brand)}
+.dropzone.drag{border-color:var(--brand); background:color-mix(in srgb,var(--brand) 8%,var(--bg)); transform:scale(1.01)}
+.dropzone .dz-icon{width:52px; height:52px; margin:0 auto 12px; color:var(--brand)}
+.dropzone h3{margin-bottom:4px}
+.dz-formats{font-size:.82rem; color:var(--muted); margin-top:8px}
+.privacy-note{display:flex; align-items:center; justify-content:center; gap:7px; margin-top:14px; font-size:.86rem; color:var(--muted)}
+.privacy-note svg{width:16px; height:16px; color:var(--success)}
+
+/* Settings panel */
+.preview-head{display:flex; align-items:center; gap:14px; margin-bottom:16px}
+.preview-thumb{width:72px; height:72px; border-radius:10px; object-fit:cover; border:1px solid var(--border); background:var(--bg)}
+.preview-meta{font-size:.85rem; color:var(--muted); min-width:0}
+.preview-meta strong{color:var(--text); display:block; word-break:break-all; font-size:.9rem}
+.settings{display:grid; gap:16px; margin:6px 0 18px}
+.field label{display:block; font-size:.85rem; font-weight:600; margin-bottom:7px}
+.segment{display:inline-flex; background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:3px; gap:3px}
+.segment button{border:none; background:transparent; color:var(--muted); font-weight:600; font-size:.88rem; padding:7px 14px; border-radius:7px; cursor:pointer}
+.segment button[aria-pressed="true"]{background:var(--surface); color:var(--text); box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.row{display:flex; flex-wrap:wrap; gap:16px}
+.row .field{flex:1; min-width:150px}
+select, input[type=range]{width:100%; font-family:inherit}
+select{padding:9px 10px; border-radius:9px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:.9rem}
+input[type=range]{accent-color:var(--brand)}
+.est-line{font-size:.85rem; color:var(--muted); margin-top:2px}
+.toggle-line{display:flex; align-items:center; justify-content:space-between; gap:10px}
+
+/* Progress */
+.progress-wrap{margin:16px 0}
+.progress-track{height:12px; background:var(--bg); border:1px solid var(--border); border-radius:99px; overflow:hidden}
+.progress-fill{height:100%; width:0%; background:linear-gradient(90deg,var(--brand),var(--brand-2)); transition:width .25s ease}
+.progress-meta{display:flex; justify-content:space-between; font-size:.84rem; color:var(--muted); margin-top:7px}
+
+/* Result / comparison */
+.compare{position:relative; width:100%; border-radius:12px; overflow:hidden; border:1px solid var(--border); background:var(--bg); touch-action:none; user-select:none}
+.compare .layer{position:absolute; inset:0; width:100%; height:100%}
+.compare img{width:100%; height:100%; object-fit:contain; display:block; pointer-events:none}
+.compare .after{clip-path:inset(0 0 0 50%)}
+.compare .handle{
+  position:absolute; top:0; bottom:0; left:50%; width:3px; background:#fff; transform:translateX(-50%);
+  box-shadow:0 0 0 1px rgba(0,0,0,.15); cursor:ew-resize; z-index:3;
+}
+.compare .handle::after{
+  content:""; position:absolute; top:50%; left:50%; width:36px; height:36px; transform:translate(-50%,-50%);
+  background:#fff; border-radius:50%; box-shadow:0 2px 8px rgba(0,0,0,.25);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%234F46E5' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:center;
+}
+.compare .corner{position:absolute; bottom:8px; padding:3px 9px; font-size:.72rem; font-weight:600; color:#fff; background:rgba(15,23,42,.7); border-radius:6px; z-index:2}
+.compare .corner.l{left:8px}
+.compare .corner.r{right:8px}
+.compare.zoom100{overflow:auto}
+.compare.zoom100 img{object-fit:none; width:auto; height:auto; max-width:none; cursor:grab}
+.result-bar{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+.stats{display:grid; grid-template-columns:repeat(2,1fr); gap:8px 18px; margin-top:14px; font-size:.86rem}
+@media(min-width:560px){.stats{grid-template-columns:repeat(3,1fr)}}
+.stats div{display:flex; justify-content:space-between; gap:10px; border-bottom:1px dashed var(--border); padding-bottom:4px}
+.stats span{color:var(--muted)}
+.stats b{font-weight:600}
+
+/* Batch queue */
+.batch{margin-top:18px; display:grid; gap:10px}
+.batch-item{display:flex; align-items:center; gap:12px; padding:10px; border:1px solid var(--border); border-radius:10px; background:var(--bg)}
+.batch-item img{width:46px; height:46px; border-radius:8px; object-fit:cover; flex:none}
+.batch-item .bi-body{flex:1; min-width:0}
+.batch-item .bi-name{font-size:.82rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.batch-item .mini-track{height:6px; background:var(--surface); border:1px solid var(--border); border-radius:99px; overflow:hidden; margin-top:5px}
+.batch-item .mini-fill{height:100%; width:0; background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+.batch-item .bi-status{font-size:.74rem; color:var(--muted); margin-top:3px}
+
+/* How it works */
+.steps{display:grid; gap:20px; grid-template-columns:1fr}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{padding:24px; text-align:center}
+.step .num{width:44px; height:44px; margin:0 auto 12px; border-radius:50%; background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-family:var(--font-head)}
+.step svg{width:30px; height:30px; color:var(--brand); margin:0 auto 10px}
+
+/* Features */
+.grid-3{display:grid; gap:18px; grid-template-columns:1fr}
+@media(min-width:620px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+.feature{padding:22px}
+.feature .f-ic{width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:color-mix(in srgb,var(--brand) 12%,transparent); color:var(--brand); margin-bottom:12px}
+.feature .f-ic svg{width:22px; height:22px}
+
+/* Use cases */
+.cases{display:grid; gap:14px; grid-template-columns:1fr}
+@media(min-width:620px){.cases{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.cases{grid-template-columns:repeat(3,1fr)}}
+.case{padding:18px}
+.case h3{font-size:1rem}
+.case p{font-size:.9rem; color:var(--muted); margin:0}
+
+/* Article */
+.article{max-width:800px; margin:0 auto}
+.article h3{margin-top:1.6em}
+.article p, .article li{color:var(--muted)}
+.article li{margin-bottom:.4em}
+
+/* FAQ */
+.faq{max-width:800px; margin:0 auto}
+.faq-item{border:1px solid var(--border); border-radius:12px; margin-bottom:10px; background:var(--surface); overflow:hidden}
+.faq-q{width:100%; text-align:left; background:none; border:none; padding:16px 18px; font-family:var(--font-body); font-weight:600; font-size:1rem; color:var(--text); cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:12px}
+.faq-q svg{width:18px; height:18px; flex:none; transition:transform .2s; color:var(--muted)}
+.faq-q[aria-expanded="true"] svg{transform:rotate(180deg)}
+.faq-a{padding:0 18px; max-height:0; overflow:hidden; transition:max-height .25s ease, padding .25s ease; color:var(--muted)}
+.faq-a.open{padding:0 18px 16px}
+
+/* CTA band */
+.cta-band{background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#fff; border-radius:20px; padding:44px 24px; text-align:center; margin:16px 0}
+.cta-band h2{color:#fff}
+.cta-band .btn{background:#fff; color:var(--brand); border:none}
+
+/* Skyscraper gutter */
+.sky-gutter{display:none}
+@media(min-width:1400px){
+  .sky-gutter{
+    display:block; position:fixed; top:100px; right:calc((100vw - var(--maxw))/2 - 180px);
+    width:160px; z-index:20;
+  }
+}
+
+/* Footer */
+footer.site{border-top:1px solid var(--border); background:var(--surface); padding:48px 0 28px; margin-top:20px}
+.foot-grid{display:grid; gap:28px; grid-template-columns:1fr}
+@media(min-width:720px){.foot-grid{grid-template-columns:2fr 1fr 1fr}}
+.foot-grid h4{font-family:var(--font-head); font-size:.95rem; margin:0 0 12px}
+.foot-links{list-style:none; padding:0; margin:0; display:grid; gap:8px}
+.foot-links a, .foot-links button{color:var(--muted); background:none; border:none; padding:0; font:inherit; cursor:pointer; text-align:left}
+.foot-links a:hover, .foot-links button:hover{color:var(--text)}
+.foot-bottom{margin-top:30px; padding-top:18px; border-top:1px solid var(--border); font-size:.85rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between}
+.sponsored-link{font-size:.82rem}
+
+/* Modals */
+dialog{border:none; border-radius:16px; padding:0; max-width:680px; width:92vw; background:var(--surface); color:var(--text); box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(2,6,23,.55); backdrop-filter:blur(2px)}
+.modal-head{display:flex; align-items:center; justify-content:space-between; padding:18px 22px; border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--surface)}
+.modal-head h3{margin:0}
+.modal-body{padding:20px 22px; max-height:70vh; overflow:auto; font-size:.92rem; color:var(--muted)}
+.modal-body h4{color:var(--text); margin:1.2em 0 .4em}
+
+/* Toasts */
+#toasts{position:fixed; bottom:18px; left:50%; transform:translateX(-50%); z-index:200; display:flex; flex-direction:column; gap:8px; align-items:center; width:92vw; max-width:420px}
+.toast{background:var(--text); color:var(--bg); padding:11px 16px; border-radius:10px; font-size:.88rem; box-shadow:var(--shadow); animation:tin .2s ease}
+.toast.success{background:var(--success); color:#fff}
+.toast.error{background:var(--danger); color:#fff}
+@keyframes tin{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
+
+.hidden{display:none!important}
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="PixelBoost home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#bg1)"/><path d="M9 20l4-5 3 3 3-4 4 6z" fill="#fff"/><circle cx="12" cy="11" r="2.2" fill="#fff"/></svg>
+      <span id="brandWord">PixelBoost</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#tool">Upscaler</a>
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
+        <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        <svg id="iconMoon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+      <a href="#tool" class="btn btn-primary nav-cta-desktop">Upscale Free</a>
+      <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<span id="top"></span>
+
+<!-- ===== AD SLOT A: Leaderboard (728x90 desktop / 320x50 mobile) ===== -->
+<!-- ADSTERRA: create an Iframe/Banner 728x90 and a 320x50. Keys go in ADS.leaderboard728 / ADS.mobile320. -->
+<div class="container">
+  <div class="ad-wrap" id="adA-wrap">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-slot" id="adA" style="min-height:90px;"></div>
+  </div>
+</div>
+
+<!-- ===== HERO + TOOL ===== -->
+<main>
+<section class="hero" id="tool" aria-labelledby="h1">
+  <div class="container">
+    <div class="hero-head">
+      <h1 id="h1">Free AI Image Upscaler</h1>
+      <p class="hero-sub">Enlarge photos 2x or 4x and restore sharp detail in seconds. No sign-up, no watermark, 100% private.</p>
+      <div class="trust-row" aria-hidden="true">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>No watermark</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>No sign-up</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Works offline after first load</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Unlimited and free</span>
+      </div>
+    </div>
+
+    <div class="tool-layout">
+      <!-- ===== TOOL CARD ===== -->
+      <div class="card tool-card" id="toolCard">
+        <!-- STATE 1: Upload -->
+        <div id="uploadState">
+          <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Upload image: click, drop or paste">
+            <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+            <h3>Drop image here, paste, or click to browse</h3>
+            <p class="muted" style="margin:0">We'll enlarge it right here in your browser</p>
+            <p class="dz-formats">JPG, PNG, WebP, BMP, GIF · up to 10 MB</p>
+          </div>
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/bmp,image/gif" class="hidden" multiple />
+          <div class="privacy-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+            100% private: your images never leave your device.
+          </div>
+        </div>
+
+        <!-- STATE 2: Settings / Processing / Result -->
+        <div id="workState" class="hidden">
+          <div class="preview-head">
+            <img id="previewThumb" class="preview-thumb" alt="Selected image preview" />
+            <div class="preview-meta">
+              <strong id="fileName">image.png</strong>
+              <span id="fileDims">—</span>
+            </div>
+          </div>
+
+          <!-- Settings -->
+          <div id="settingsPanel">
+            <div class="settings">
+              <div class="field">
+                <label>Scale</label>
+                <div class="segment" role="group" aria-label="Scale">
+                  <button data-scale="2" aria-pressed="true">2x</button>
+                  <button data-scale="4" aria-pressed="false">4x</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>Mode</label>
+                <div class="segment" role="group" aria-label="Mode">
+                  <button data-mode="fast" aria-pressed="true">Fast AI</button>
+                  <button data-mode="best" aria-pressed="false">Best AI</button>
+                  <button data-mode="classic" aria-pressed="false">Classic (instant)</button>
+                </div>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="fmt">Output format</label>
+                  <select id="fmt">
+                    <option value="png">PNG</option>
+                    <option value="jpg">JPG</option>
+                    <option value="webp">WebP</option>
+                  </select>
+                </div>
+                <div class="field" id="qualityField" style="display:none">
+                  <label for="quality">Quality: <span id="qualityVal">92</span></label>
+                  <input type="range" id="quality" min="60" max="100" value="92" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="sharpen" class="toggle-line">
+                  <span>Sharpen strength: <span id="sharpenVal">40</span></span>
+                  <span class="muted" style="font-weight:400" id="sharpenHint">Classic & optional AI post-pass</span>
+                </label>
+                <input type="range" id="sharpen" min="0" max="100" value="40" />
+              </div>
+              <p class="est-line" id="estLine">Output size: — </p>
+            </div>
+            <button class="btn btn-primary btn-lg btn-block" id="upscaleBtn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21v-5h5M21 3v5h-5M21 3l-7 7M3 21l7-7"/></svg>
+              Upscale Image
+            </button>
+            <button class="btn btn-ghost btn-block" id="resetBtn1" style="margin-top:8px">Choose a different image</button>
+          </div>
+
+          <!-- Processing -->
+          <div id="processingPanel" class="hidden">
+            <div class="progress-wrap">
+              <div class="progress-track"><div class="progress-fill" id="progFill" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div></div>
+              <div class="progress-meta"><span id="progStep">Preparing…</span><span id="progPct">0%</span></div>
+            </div>
+            <button class="btn btn-danger btn-block" id="cancelBtn">Cancel</button>
+          </div>
+
+          <!-- Result -->
+          <div id="resultPanel" class="hidden">
+            <div class="compare" id="compare" role="group" aria-label="Before and after comparison">
+              <div class="layer before"><img id="imgBefore" alt="Original image" /></div>
+              <div class="layer after" id="afterLayer"><img id="imgAfter" alt="Upscaled image" /></div>
+              <div class="corner l">Before</div>
+              <div class="corner r">After</div>
+              <div class="handle" id="compareHandle" role="slider" tabindex="0" aria-label="Comparison position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>
+            </div>
+            <div class="result-bar">
+              <button class="btn" id="zoomBtn" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+                <span id="zoomLabel">100%</span>
+              </button>
+              <button class="btn btn-primary" id="downloadBtn">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+                Download
+              </button>
+              <button class="btn btn-ghost" id="resetBtn2">Upscale another image</button>
+            </div>
+            <div class="stats" id="statsBox"></div>
+            <p class="muted" id="iosHint" style="font-size:.82rem; margin-top:10px; display:none">On iPhone/iPad, the image opened in a new tab — long-press it and choose "Save to Photos".</p>
+          </div>
+
+          <!-- Batch queue -->
+          <div class="batch hidden" id="batchBox" aria-live="polite"></div>
+          <div id="batchActions" class="hidden" style="margin-top:12px">
+            <button class="btn btn-block" id="downloadAllBtn">Download all</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== AD SLOT B: 300x250 (next to tool desktop / below on mobile) ===== -->
+      <!-- ADSTERRA: create an Iframe/Banner 300x250. Key -> ADS.rect300. -->
+      <aside class="ad-wrap" id="adB-wrap" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
+        <div class="ad-slot" id="adB" style="min-height:250px; width:300px; max-width:100%;"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section id="how" aria-labelledby="howH">
+  <div class="container">
+    <h2 id="howH" class="center">How it works</h2>
+    <p class="muted center" style="max-width:600px;margin:0 auto 34px">Three steps, no account, no upload to any server.</p>
+    <div class="steps">
+      <div class="card step">
+        <div class="num">1</div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+        <h3>Upload your image</h3>
+        <p class="muted">Drag and drop, paste or browse. JPG, PNG, WebP, BMP or GIF up to 10 MB.</p>
+      </div>
+      <div class="card step">
+        <div class="num">2</div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>
+        <h3>Choose 2x or 4x and a mode</h3>
+        <p class="muted">Pick Fast AI, Best AI or instant Classic, then press Upscale and watch the progress.</p>
+      </div>
+      <div class="card step">
+        <div class="num">3</div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        <h3>Download your result</h3>
+        <p class="muted">Compare before and after, then save a sharp, high-resolution PNG, JPG or WebP.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AD SLOT C: Native Banner ===== -->
+<!-- ADSTERRA: create a Native Banner. Put the <script> src in ADS.nativeBanner.scriptSrc and the container id in ADS.nativeBanner.containerId. -->
+<section style="padding-top:0">
+  <div class="container">
+    <div class="ad-wrap" id="adC-wrap">
+      <span class="ad-label">Sponsored</span>
+      <div class="ad-slot" id="adC" style="min-height:120px; width:100%;">
+        <div id="nativeBannerMount"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section id="features" aria-labelledby="featH">
+  <div class="container">
+    <h2 id="featH" class="center">Everything you need to enlarge images</h2>
+    <p class="muted center" style="max-width:600px;margin:0 auto 34px">Real AI upscaling, private by design, and free forever.</p>
+    <div class="grid-3">
+      <div class="card feature"><div class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15l-1.9-4.1L5.5 9l4.6-1.4z"/></svg></div><h3>AI detail restoration</h3><p class="muted">An ESRGAN neural network reconstructs edges and textures. It does more than stretch pixels, it predicts realistic detail.</p></div>
+      <div class="card feature"><div class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div><h3>2x and 4x enlargement</h3><p class="muted">Double or quadruple resolution in one click. Choose the factor that fits your print or screen size.</p></div>
+      <div class="card feature"><div class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div><h3>100% private processing</h3><p class="muted">Everything runs in your browser on your device. No image is uploaded, stored or seen by anyone else.</p></div>
+      <div class="card feature"><div class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M12 3v18"/></svg></div><h3>Before/after comparison</h3><p class="muted">Drag the slider to see exactly how much detail you gained. Zoom to 100% to inspect the fine texture.</p></div>
+      <div class="card feature"><div class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 16l4-4 4 4 4-6 4 6"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div><h3>PNG, JPG and WebP export</h3><p class="muted">Download in the format you need, with transparency preserved for PNG and WebP graphics.</p></div>
+      <div class="card feature"><div class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></div><h3>Free forever</h3><p class="muted">No watermark, no account and no hidden limits. Upscale as many images as you like, whenever you like.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== USE CASES ===== -->
+<section aria-labelledby="useH" style="padding-top:0">
+  <div class="container">
+    <h2 id="useH" class="center">What people upscale with PixelBoost</h2>
+    <p class="muted center" style="max-width:600px;margin:0 auto 34px">From family albums to online stores, a higher-resolution image helps everywhere.</p>
+    <div class="cases">
+      <div class="card case"><h3>Print photos larger</h3><p>Enlarge images to print at poster or canvas size without soft, pixelated edges.</p></div>
+      <div class="card case"><h3>Restore old family photos</h3><p>Bring low-resolution scans and old pictures up to a clearer, modern size.</p></div>
+      <div class="card case"><h3>E-commerce product photos</h3><p>Sharper product images for Shopify, Etsy and Amazon listings that meet size requirements.</p></div>
+      <div class="card case"><h3>Social media & thumbnails</h3><p>Crisp YouTube thumbnails and social posts that stay sharp on high-density screens.</p></div>
+      <div class="card case"><h3>AI art to print resolution</h3><p>Upscale Midjourney and Stable Diffusion outputs so they are large enough to print.</p></div>
+      <div class="card case"><h3>Anime & illustrations</h3><p>Enlarge line art and illustrations while keeping clean edges and flat colours.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AD SLOT D: 300x250 / 468x60 inside use cases area ===== -->
+<!-- ADSTERRA: create an Iframe/Banner 468x60 (or 300x250). Key -> ADS.banner468 (or ADS.rect300). -->
+<div class="container">
+  <div class="ad-wrap" id="adD-wrap">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-slot" id="adD" style="min-height:60px; width:468px; max-width:100%;"></div>
+  </div>
+</div>
+
+<!-- ===== LONG-FORM SEO ARTICLE ===== -->
+<section aria-labelledby="artH">
+  <div class="container article">
+    <h2 id="artH">How to Upscale an Image Without Losing Quality</h2>
+    <p>Enlarging a picture used to mean one thing: it got blurry. Stretch a small photo to twice its size and every pixel is simply spread across more space, so edges turn soft and detail disappears. Modern AI image upscalers change that. Instead of only stretching pixels, they predict the detail that a larger version of the photo would plausibly contain, which is why a good AI image enlarger can increase image resolution while keeping edges crisp. This guide explains how it works and how to get the best result.</p>
+
+    <h3>What is image upscaling?</h3>
+    <p>Image upscaling means increasing the pixel dimensions of an image, for example turning an 800 by 600 photo into 1600 by 1200 (2x) or 3200 by 2400 (4x). The challenge is that the new pixels do not exist in the original file, so something has to decide what colour they should be. A simple upscaler guesses by averaging nearby pixels. An AI upscaler uses a neural network trained on millions of image pairs to make a far smarter guess, reconstructing textures, edges and small features so the enlarged photo looks like it was captured at a higher resolution.</p>
+
+    <h3>AI upscaling vs traditional resizing (bicubic, Lanczos)</h3>
+    <p>Traditional resizing methods such as bicubic and Lanczos interpolation are mathematical filters. They look at the pixels around each new pixel and blend them. These methods are fast and perfectly fine for small size changes, but they cannot add detail that is not already there, so large enlargements look soft. AI upscaling, built on models like ESRGAN, was trained to recognise what sharp edges, skin, hair, text and textures should look like. The result is a photo enhancer that genuinely restores perceived detail rather than blurring it. The trade-off is speed: AI needs more computing power, which is why it runs a little slower than a plain resize, especially the first time the model loads.</p>
+
+    <h3>When to use 2x vs 4x</h3>
+    <p>Use 2x when your original is already a reasonable size and you just need it a bit larger, for instance preparing a web image for a high-density display or a modest print. 2x is faster, uses less memory and almost always looks clean. Use 4x when the source is small and you need a big jump in resolution, such as upscaling a thumbnail-sized image or an AI-generated square to print size. Remember that 4x asks the model to invent three out of every four pixels, so it works best when the original is sharp to begin with. If a 4x result looks over-smoothed, try 2x and, if needed, run it again.</p>
+
+    <h3>Tips for best results</h3>
+    <ul>
+      <li>Start with the largest original you have. More real detail going in means more real detail coming out.</li>
+      <li>Avoid heavily compressed JPEGs. Compression artifacts get amplified; the AI may sharpen the blocks instead of the subject.</li>
+      <li>Use PNG for graphics, logos and screenshots so hard edges and text stay clean, and keep transparency intact.</li>
+      <li>Pick Best AI mode for portraits and detailed photos, and Fast AI or Classic for quick jobs or weaker devices.</li>
+      <li>Add a little sharpening only if the result looks slightly soft; too much creates halos around edges.</li>
+    </ul>
+
+    <h3>Limits of upscaling</h3>
+    <p>It helps to be realistic about what any upscaler, including an AI one, can and cannot do. Upscaling cannot invent detail that was never captured. If a face is so blurry that the features are gone, the AI will produce a plausible, sharper face, but not necessarily the true one. The same applies to unreadable text or lost textures: the model predicts what is likely, not what was really there. Think of an AI image enlarger as a tool that reconstructs plausible detail and removes the soft, stretched look, rather than a magic "unblur image" button. Used on a decent original, it will make your photo look noticeably sharper and larger, which is exactly what most projects need.</p>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" aria-labelledby="faqH">
+  <div class="container faq">
+    <h2 id="faqH" class="center" style="margin-bottom:28px">Frequently asked questions</h2>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<!-- ===== CLOSING CTA ===== -->
+<section style="padding-top:0">
+  <div class="container">
+    <div class="cta-band">
+      <h2>Ready to sharpen your images?</h2>
+      <p style="opacity:.92; max-width:520px; margin:0 auto 20px">Upload a photo and see the detail come back. Free, private and instant.</p>
+      <a href="#tool" class="btn btn-lg">Upscale an image now</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== SKYSCRAPER GUTTER (SLOT E, 160x600, >=1400px only) ===== -->
+<!-- ADSTERRA: create an Iframe/Banner 160x600. Key -> ADS.sky160. Injected only on very wide screens. -->
+<aside class="sky-gutter" id="adE-wrap" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <div class="ad-slot" id="adE" style="min-height:600px; width:160px; position:sticky; top:100px;"></div>
+</aside>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top" style="margin-bottom:12px"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="url(#bg1)"/><path d="M9 20l4-5 3 3 3-4 4 6z" fill="#fff"/><circle cx="12" cy="11" r="2.2" fill="#fff"/></svg><span>PixelBoost</span></a>
+        <p class="muted" style="font-size:.9rem; max-width:320px">A free AI image upscaler that enlarges photos 2x and 4x in your browser. Made for creators, sellers and anyone who needs sharper images.</p>
+      </div>
+      <div>
+        <h4>Tool</h4>
+        <ul class="foot-links">
+          <li><a href="#tool">Upscaler</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul class="foot-links">
+          <li><button data-modal="privacy">Privacy Policy</button></li>
+          <li><button data-modal="terms">Terms of Use</button></li>
+          <li><button data-modal="cookie">Cookie Policy</button></li>
+          <li><button data-modal="contact">Contact</button></li>
+          <li><button data-modal="dmca">DMCA</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> PixelBoost. All rights reserved. Made for creators.</span>
+      <!-- ===== AD SLOT H: Smartlink / Direct link (optional) ===== -->
+      <a id="smartlink" class="sponsored-link hidden" href="#" rel="sponsored noopener" target="_blank">Sponsored: Recommended tools</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== LEGAL MODALS ===== -->
+<dialog id="m-privacy"><div class="modal-head"><h3>Privacy Policy</h3><button class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div><div class="modal-body">
+  <p>Last updated: <span class="year2"></span>. This Privacy Policy explains how PixelBoost ("we", "us") handles information when you use this website.</p>
+  <h4>Your images are processed locally</h4>
+  <p>PixelBoost upscales images entirely inside your web browser, on your own device. Your images are never uploaded to our servers, never stored by us and never transmitted to any third party. When you close or refresh the page, the image is gone from memory.</p>
+  <h4>Information we collect</h4>
+  <p>We do not require an account and do not ask for personal information to use the tool. We may collect anonymous, aggregated usage and basic server log data (such as browser type and general region) to keep the site running and improve it.</p>
+  <h4>Advertising and cookies</h4>
+  <p>This site is free and is supported by advertising. We use third-party advertising partners, including Adsterra, to display and measure ads. These advertising partners may use cookies, web beacons and similar technologies to serve ads, measure their performance and limit how often you see the same ad. These technologies may collect information such as your device type, IP address, approximate location and interaction with ads. We do not control the cookies set by these partners. You can manage or disable cookies in your browser settings, and you can learn more about Adsterra's practices in their own privacy policy.</p>
+  <h4>Children's privacy</h4>
+  <p>PixelBoost is not directed at children under 13 and we do not knowingly collect their personal information.</p>
+  <h4>Changes</h4>
+  <p>We may update this policy from time to time. Continued use of the site means you accept the current version.</p>
+  <h4>Contact</h4>
+  <!-- CHANGE this contact email to your real address -->
+  <p>Questions about privacy? Email us at <a href="mailto:hello@example.com">hello@example.com</a>.</p>
+</div></dialog>
+
+<dialog id="m-terms"><div class="modal-head"><h3>Terms of Use</h3><button class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div><div class="modal-body">
+  <p>By using PixelBoost you agree to these Terms of Use. If you do not agree, please do not use the site.</p>
+  <h4>The service</h4>
+  <p>PixelBoost provides a free, browser-based image upscaling tool. It is offered "as is" without warranties of any kind. We do not guarantee any particular output quality, uptime or compatibility with every device or browser.</p>
+  <h4>Your content and responsibility</h4>
+  <p>You are solely responsible for the images you process and must have the right to use them. Because processing happens on your device, you retain full ownership of your images. Do not use the tool for any unlawful purpose.</p>
+  <h4>Limitation of liability</h4>
+  <p>To the maximum extent permitted by law, PixelBoost and its owners are not liable for any direct, indirect or incidental damages arising from use of the site, including loss of data or image quality.</p>
+  <h4>Advertising</h4>
+  <p>The site displays third-party advertisements. We are not responsible for the content of those ads or any third-party sites they link to.</p>
+  <h4>Changes</h4>
+  <p>We may modify these terms at any time. Continued use after changes constitutes acceptance.</p>
+</div></dialog>
+
+<dialog id="m-cookie"><div class="modal-head"><h3>Cookie Policy</h3><button class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div><div class="modal-body">
+  <p>Cookies are small text files stored on your device. PixelBoost itself uses only minimal local storage to remember your theme preference (light or dark mode).</p>
+  <h4>Advertising cookies</h4>
+  <p>Our advertising partners, including Adsterra, may set cookies and use similar technologies to deliver and measure ads and to control ad frequency. These are controlled by the advertising partners, not by us.</p>
+  <h4>Managing cookies</h4>
+  <p>You can block or delete cookies in your browser settings. Blocking advertising cookies will not stop the upscaler from working, since the tool runs entirely on your device.</p>
+</div></dialog>
+
+<dialog id="m-contact"><div class="modal-head"><h3>Contact</h3><button class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div><div class="modal-body">
+  <p>We would love to hear from you with questions, feedback or partnership enquiries.</p>
+  <!-- CHANGE this contact email to your real address -->
+  <p>Email: <a href="mailto:hello@example.com">hello@example.com</a></p>
+  <p>We aim to reply within a few business days.</p>
+</div></dialog>
+
+<dialog id="m-dmca"><div class="modal-head"><h3>DMCA</h3><button class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div><div class="modal-body">
+  <p>PixelBoost does not host, store or upload any user images. All image processing happens locally in your browser, so we do not retain copies of any content you upscale.</p>
+  <h4>Reporting</h4>
+  <p>If you believe content shown through any third-party advertisement on this site infringes your copyright, please contact us with details and we will forward the complaint to the relevant advertising partner.</p>
+  <!-- CHANGE this contact email to your real address -->
+  <p>DMCA contact: <a href="mailto:hello@example.com">hello@example.com</a></p>
+</div></dialog>
+
+<!-- ===== TOASTS ===== -->
+<div id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<!-- =================================================================
+     MAIN SCRIPT  (vanilla JS, no frameworks)
+     ================================================================= -->
+<script>
+/* ===== BRAND (change in ONE place) ===== */
+const BRAND = "PixelBoost";
+document.getElementById('brandWord').textContent = BRAND;
+
+/* ===================================================================
+   ADSTERRA CONFIG  —  paste your keys / script URLs here, nowhere else
+   Each banner: create the matching size in the Adsterra dashboard and
+   paste its KEY. You may instead paste Adsterra's raw code in the slot.
+   =================================================================== */
+const ADS = {
+  enabled: true,
+  bannerHost: "//www.highperformanceformat.com", // Adsterra invoke.js host (change if Adsterra gives a different one)
+  leaderboard728: { key: "PASTE_KEY", width: 728, height: 90 },
+  mobile320:      { key: "PASTE_KEY", width: 320, height: 50 },
+  rect300:        { key: "PASTE_KEY", width: 300, height: 250 },
+  banner468:      { key: "PASTE_KEY", width: 468, height: 60 },
+  sky160:         { key: "PASTE_KEY", width: 160, height: 600 },
+  nativeBanner:   { scriptSrc: "PASTE_FULL_SCRIPT_URL", containerId: "PASTE_CONTAINER_ID" },
+  socialBarSrc:   "PASTE_FULL_SCRIPT_URL",
+  popunderSrc:    "",   // leave empty to disable the popunder
+  smartlinkUrl:   ""    // leave empty to hide the footer sponsored link
+};
+
+/* ===== CDN URLS (verified UMD builds + globals) ===== */
+const CDN = {
+  tf:      "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js",            // global: tf
+  dflt:    "https://cdn.jsdelivr.net/npm/@upscalerjs/default-model@1.0.0/dist/umd/index.min.js", // global: DefaultUpscalerJSModel
+  upscaler:"https://cdn.jsdelivr.net/npm/upscaler@1.0.0/dist/browser/umd/upscaler.min.js",    // global: Upscaler
+  slim:    "https://cdn.jsdelivr.net/npm/@upscalerjs/esrgan-slim@1.0.0/dist/umd/index.min.js",  // global: ESRGANSlim (.x2/.x4)
+  medium:  "https://cdn.jsdelivr.net/npm/@upscalerjs/esrgan-medium@1.0.0/dist/umd/index.min.js" // global: ESRGANMedium (.x2/.x4)
+};
+
+/* ===== SMALL HELPERS ===== */
+const $  = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+function toast(msg,type=''){const t=document.createElement('div');t.className='toast '+type;t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .3s';setTimeout(()=>t.remove(),300);},4000);}
+function fmtBytes(b){if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(0)+' KB';return (b/1048576).toFixed(1)+' MB';}
+
+/* ===== YEAR / THEME / MENU / MODALS / FAQ ===== */
+document.getElementById('year').textContent = new Date().getFullYear();
+$$('.year2').forEach(e=>e.textContent=new Date().getFullYear());
+
+// Theme
+(function(){
+  const saved=localStorage.getItem('pb-theme');
+  const prefersDark=window.matchMedia('(prefers-color-scheme:dark)').matches;
+  const theme=saved||(prefersDark?'dark':'light');
+  setTheme(theme);
+  $('#themeToggle').addEventListener('click',()=>setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'));
+})();
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  localStorage.setItem('pb-theme',t);
+  $('#iconSun').classList.toggle('hidden',t==='dark');
+  $('#iconMoon').classList.toggle('hidden',t!=='dark');
+}
+
+// Mobile menu
+const nav=$('#navLinks'), burger=$('#hamburger');
+burger.addEventListener('click',()=>{const open=nav.classList.toggle('open');burger.setAttribute('aria-expanded',open);});
+nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');burger.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');burger.setAttribute('aria-expanded','false');}});
+
+// Modals (hash-linkable)
+const modalMap={privacy:'m-privacy',terms:'m-terms',cookie:'m-cookie',contact:'m-contact',dmca:'m-dmca'};
+function openModal(name){const id=modalMap[name];if(!id)return;const d=document.getElementById(id);if(d&&!d.open){d.showModal();if(location.hash!=='#'+name)history.replaceState(null,'','#'+name);}}
+function closeModal(d){d.close();if(location.hash.replace('#','') in modalMap)history.replaceState(null,'',location.pathname);}
+$$('[data-modal]').forEach(b=>b.addEventListener('click',()=>openModal(b.dataset.modal)));
+$$('dialog').forEach(d=>{
+  d.addEventListener('click',e=>{const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeModal(d);});
+  $('[data-close]',d)?.addEventListener('click',()=>closeModal(d));
+  d.addEventListener('cancel',e=>{e.preventDefault();closeModal(d);});
+});
+if(location.hash.replace('#','') in modalMap)openModal(location.hash.replace('#',''));
+
+// FAQ (built from one source of truth; matches JSON-LD)
+const FAQ=[
+  ["Is this image upscaler free?","Yes. PixelBoost is completely free with no account, no sign up and no watermark. You can upscale as many images as you like."],
+  ["Are my images uploaded to a server?","No. All processing happens locally in your browser using your own device. Your images never leave your device and are never uploaded to any server."],
+  ["What is the maximum image size?","The maximum file size is 10 MB. For AI mode, the input limit is 2000 x 2000 pixels at 2x and 1000 x 1000 pixels at 4x. Classic mode can output up to 8000 x 8000 pixels. Larger images can be auto-resized before processing."],
+  ["What is the difference between Fast AI, Best AI and Classic?","Fast AI uses a lighter ESRGAN model that is quick on most devices. Best AI uses a larger ESRGAN model for more detail but takes longer. Classic uses high-quality resampling plus sharpening with no AI, so it is instant and works offline without downloading a model."],
+  ["Does it add a watermark?","No. PixelBoost never adds a watermark. Your upscaled image is clean and ready to use."],
+  ["Why is the first upscale slower?","The first time you use an AI mode, your browser downloads the AI model (a few megabytes). This only happens once. After that the model is cached and later upscales are much faster."],
+  ["Can I upscale photos on my phone?","Yes. PixelBoost works on modern phones. For best speed on mobile, use Fast AI mode or 2x, or use Classic mode which is instant."],
+  ["Which formats are supported?","You can upload JPG, JPEG, PNG, WebP, BMP and GIF (first frame only). You can download the result as PNG, JPG or WebP, with transparency preserved for PNG and WebP."],
+  ["Can it fix blurry photos?","AI upscaling can sharpen and reconstruct plausible detail, which often makes slightly blurry or low-resolution photos look clearer. It cannot invent detail that was never captured, so very blurry images have limits."],
+  ["Does it work offline?","After the AI model has loaded once, AI upscaling can run offline. Classic mode works offline from the start because it needs no model download."]
+];
+(function(){
+  const list=$('#faqList');
+  FAQ.forEach((f,i)=>{
+    const item=document.createElement('div');item.className='faq-item';
+    item.innerHTML=`<h3 style="margin:0"><button class="faq-q" aria-expanded="false" id="fq${i}">${f[0]}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="faq-a" id="fa${i}" role="region" aria-labelledby="fq${i}"><p>${f[1]}</p></div>`;
+    list.appendChild(item);
+  });
+  list.addEventListener('click',e=>{
+    const btn=e.target.closest('.faq-q');if(!btn)return;
+    const open=btn.getAttribute('aria-expanded')==='true';
+    btn.setAttribute('aria-expanded',!open);
+    const a=btn.parentElement.nextElementSibling;
+    a.classList.toggle('open',!open);
+    a.style.maxHeight=!open?a.scrollHeight+'px':'0';
+  });
+})();
+
+/* ===================================================================
+   // ===== UPSCALER ENGINE =====
+   =================================================================== */
+const LIMITS={ ai2:{w:2000,h:2000}, ai4:{w:1000,h:1000}, classicOut:8000 };
+const MAX_BYTES=10*1024*1024;
+const ACCEPT=['image/jpeg','image/png','image/webp','image/bmp','image/gif'];
+
+let current={file:null,img:null,w:0,h:0,hasAlpha:false};
+let settings={scale:2,mode:'fast',fmt:'png',quality:92,sharpen:40};
+let abortController=null;
+let lastResult=null; // {canvas, blob, width,height, engine, ms}
+let aiState={loaded:false,loadingMedium:false};
+const upscalerCache={};
+
+// --- Script loader (lazy) ---
+function loadScript(src){return new Promise((res,rej)=>{
+  const s=document.createElement('script');s.src=src;s.async=true;
+  s.onload=()=>res();s.onerror=()=>rej(new Error('Failed to load '+src));
+  document.head.appendChild(s);
+});}
+
+async function ensureAI(needMedium){
+  if(!aiState.loaded){
+    setStep('Loading AI model (first time only, ~5 MB)…');
+    await loadScript(CDN.tf);
+    try{ await tf.setBackend('webgl'); await tf.ready(); }
+    catch(_){ try{ await tf.setBackend('cpu'); await tf.ready(); toast('WebGL unavailable — using CPU, this will be slower.','');}catch(e){throw e;} }
+    await loadScript(CDN.dflt);
+    await loadScript(CDN.upscaler);
+    await loadScript(CDN.slim);
+    aiState.loaded=true;
+  }
+  if(needMedium && !window.ESRGANMedium){
+    setStep('Loading high-quality AI model…');
+    await loadScript(CDN.medium);
+  }
+}
+
+function getUpscaler(mode,scale){
+  const key=mode+scale;
+  if(upscalerCache[key])return upscalerCache[key];
+  const pkg = mode==='best' ? window.ESRGANMedium : window.ESRGANSlim;
+  const model = scale===4 ? pkg.x4 : pkg.x2;
+  const up=new Upscaler({model});
+  upscalerCache[key]=up;
+  return up;
+}
+
+/* ===== INPUT HANDLING ===== */
+const fileInput=$('#fileInput'), dropzone=$('#dropzone');
+dropzone.addEventListener('click',()=>fileInput.click());
+dropzone.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fileInput.click();}});
+['dragenter','dragover'].forEach(ev=>dropzone.addEventListener(ev,e=>{e.preventDefault();dropzone.classList.add('drag');}));
+['dragleave','drop'].forEach(ev=>dropzone.addEventListener(ev,e=>{e.preventDefault();if(ev==='dragleave'&&e.target!==dropzone)return;dropzone.classList.remove('drag');}));
+dropzone.addEventListener('drop',e=>{const files=[...(e.dataTransfer?.files||[])].filter(f=>f.type.startsWith('image/'));if(files.length)handleFiles(files);});
+fileInput.addEventListener('change',e=>{if(e.target.files.length)handleFiles([...e.target.files]);fileInput.value='';});
+document.addEventListener('paste',e=>{
+  const items=[...(e.clipboardData?.items||[])];
+  const imgs=items.filter(i=>i.type.startsWith('image/')).map(i=>i.getAsFile()).filter(Boolean);
+  if(imgs.length)handleFiles(imgs);
+});
+
+async function handleFiles(files){
+  // validate + cap to 5 for batch
+  const valid=[];
+  for(const f of files){
+    if(!ACCEPT.includes(f.type)){toast('Unsupported file type: '+(f.name||'file')+'. Use JPG, PNG, WebP, BMP or GIF.','error');continue;}
+    if(f.size>MAX_BYTES){toast((f.name||'Image')+' is over 10 MB.','error');continue;}
+    valid.push(f);
+  }
+  if(!valid.length)return;
+  if(valid.length>5){toast('Up to 5 images at a time — using the first 5.','');valid.length=5;}
+  if(valid.length===1){ await loadSingle(valid[0]); }
+  else { await startBatch(valid); }
+}
+
+async function fileToImage(file){
+  // EXIF-aware decode via createImageBitmap, fall back to <img>
+  let bmp=null, alpha=(file.type==='image/png'||file.type==='image/webp'||file.type==='image/gif');
+  try{ bmp=await createImageBitmap(file,{imageOrientation:'from-image'}); }
+  catch(_){ /* fallthrough */ }
+  const canvas=document.createElement('canvas');
+  if(bmp){ canvas.width=bmp.width; canvas.height=bmp.height; canvas.getContext('2d').drawImage(bmp,0,0); bmp.close&&bmp.close(); }
+  else{
+    const url=URL.createObjectURL(file);
+    const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url;});
+    canvas.width=im.naturalWidth; canvas.height=im.naturalHeight; canvas.getContext('2d').drawImage(im,0,0);
+    URL.revokeObjectURL(url);
+  }  return {canvas, width:canvas.width, height:canvas.height};
+}
+
+function detectAlpha(canvas){
+  try{
+    const data=canvas.getContext('2d',{willReadFrequently:true}).getImageData(0,0,canvas.width,canvas.height).data;
+    for(let i=3;i<data.length;i+=4){if(data[i]<250)return true;}
+  }catch(_){}
+  return false;
+}
+
+function makeThumb(canvas,size=180){
+  const c=document.createElement('canvas');
+  const ratio=Math.min(1,size/Math.max(canvas.width,canvas.height));
+  c.width=Math.max(1,Math.round(canvas.width*ratio));
+  c.height=Math.max(1,Math.round(canvas.height*ratio));
+  const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+  x.drawImage(canvas,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',.82);
+}
+
+function revokeSource(){
+  if(current.sourceUrl&&current.sourceUrl.startsWith('blob:'))URL.revokeObjectURL(current.sourceUrl);
+}
+
+async function loadSingle(file,{keepBatch=false}={}){
+  try{
+    if(!keepBatch)clearBatch();
+    revokeSource();
+    const decoded=await fileToImage(file);
+    if(!decoded.width||!decoded.height)throw new Error('The image is empty.');
+    current={
+      file, name:file.name||'pasted-image.png', canvas:decoded.canvas,
+      w:decoded.width, h:decoded.height,
+      originalW:decoded.width, originalH:decoded.height,
+      sourceUrl:URL.createObjectURL(file), hasAlpha:detectAlpha(decoded.canvas)
+    };
+    $('#previewThumb').src=makeThumb(current.canvas);
+    $('#fileName').textContent=current.name;
+    $('#fileDims').textContent=`${current.w} × ${current.h} px · ${fmtBytes(file.size)}`;
+    $('#imgBefore').src=current.sourceUrl;
+    lastResult=null;
+    hideAutoResize();
+    $('#uploadState').classList.add('hidden');
+    $('#workState').classList.remove('hidden');
+    setToolState('settings');
+    updateEstimate();
+    return true;
+  }catch(err){
+    toast('Could not read that image. Try exporting it as JPG or PNG first.','error');
+    return false;
+  }
+}
+
+/* ===== SETTINGS ===== */
+$$('[data-scale]').forEach(b=>b.addEventListener('click',()=>{
+  settings.scale=Number(b.dataset.scale);
+  $$('[data-scale]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  hideAutoResize();updateEstimate();
+}));
+$$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
+  settings.mode=b.dataset.mode;
+  $$('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  $('#sharpenHint').textContent=settings.mode==='classic'?'Applied to Classic mode':'Optional AI post-pass';
+  hideAutoResize();updateEstimate();
+}));
+$('#fmt').addEventListener('change',e=>{settings.fmt=e.target.value;$('#qualityField').style.display=settings.fmt==='png'?'none':'block';updateEstimate();});
+$('#quality').addEventListener('input',e=>{settings.quality=Number(e.target.value);$('#qualityVal').textContent=settings.quality;updateEstimate();});
+$('#sharpen').addEventListener('input',e=>{settings.sharpen=Number(e.target.value);$('#sharpenVal').textContent=settings.sharpen;});
+
+// AI sharpening is a separate opt-in, so it remains off by default.
+const aiSharpenField=document.createElement('div');
+aiSharpenField.className='field toggle-line';
+aiSharpenField.innerHTML='<label for="aiSharpen" style="margin:0">Apply sharpening to AI results</label><input id="aiSharpen" type="checkbox" style="width:18px;height:18px;accent-color:var(--brand)">';
+$('.settings').appendChild(aiSharpenField);
+
+function updateEstimate(){
+  if(!current.w){$('#estLine').textContent='Output size: —';return;}
+  const ow=current.w*settings.scale,oh=current.h*settings.scale;
+  const bytesPerPixel=settings.fmt==='png'?2.1:Math.max(.18,settings.quality/100*.68);
+  $('#estLine').textContent=`Output size: ${ow} × ${oh} px (est. ${fmtBytes(Math.round(ow*oh*bytesPerPixel))})`;
+}
+
+function setToolState(state){
+  $('#settingsPanel').classList.toggle('hidden',state!=='settings');
+  $('#processingPanel').classList.toggle('hidden',state!=='processing');
+  $('#resultPanel').classList.toggle('hidden',state!=='result');
+}
+
+function setProgress(p){
+  p=Math.max(0,Math.min(100,p));
+  $('#progFill').style.width=p+'%';
+  $('#progFill').setAttribute('aria-valuenow',String(Math.round(p)));
+  $('#progPct').textContent=Math.round(p)+'%';
+}
+function setStep(text){$('#progStep').textContent=text;}
+function nextFrame(){return new Promise(r=>requestAnimationFrame(()=>r()));}
+function throwIfAborted(signal){if(signal?.aborted){const e=new Error('The upscale was cancelled.');e.name='AbortError';throw e;}}
+
+function showAutoResize(maxW,maxH,afterResize){
+  hideAutoResize();
+  const b=document.createElement('button');
+  b.className='btn btn-block';b.id='autoResizeBtn';b.type='button';
+  b.style.marginTop='8px';b.textContent='Auto-resize and continue';
+  b.addEventListener('click',async()=>{
+    b.disabled=true;
+    try{
+      const ratio=Math.min(1,maxW/current.w,maxH/current.h);
+      const w=Math.max(1,Math.floor(current.w*ratio)),h=Math.max(1,Math.floor(current.h*ratio));
+      current.canvas=classicResize(current.canvas,w,h);
+      current.w=w;current.h=h;
+      revokeSource();current.sourceUrl=current.canvas.toDataURL('image/png');
+      $('#previewThumb').src=makeThumb(current.canvas);
+      $('#imgBefore').src=current.sourceUrl;
+      $('#fileDims').textContent=`${w} × ${h} px · resized for safe processing`;
+      current.hasAlpha=detectAlpha(current.canvas);
+      hideAutoResize();updateEstimate();
+      if(afterResize)await afterResize();
+    }catch(err){toast('Could not resize this image on your device. Try a smaller file.','error');b.disabled=false;}
+  });
+  $('#upscaleBtn').after(b);
+}
+function hideAutoResize(){$('#autoResizeBtn')?.remove();}
+
+function validateForMode(){
+  if(settings.mode==='classic'){
+    const ow=current.w*settings.scale,oh=current.h*settings.scale;
+    if(ow>LIMITS.classicOut||oh>LIMITS.classicOut){
+      const maxW=Math.floor(LIMITS.classicOut/settings.scale),maxH=maxW;
+      toast(`That output would be ${ow} × ${oh} px. Auto-resize it to stay under 8000 × 8000 px.`,'error');
+      showAutoResize(maxW,maxH,processImage);return false;
+    }
+  }else{
+    const lim=settings.scale===4?LIMITS.ai4:LIMITS.ai2;
+    if(current.w>lim.w||current.h>lim.h){
+      toast(`AI ${settings.scale}x supports inputs up to ${lim.w} × ${lim.h} px. Resize the input or use Classic.`,'error');
+      showAutoResize(lim.w,lim.h,processImage);return false;
+    }
+  }
+  return true;
+}
+
+/* ===== CLASSIC RESAMPLING ENGINE ===== */
+function classicResize(source,targetW,targetH){
+  let src=source,w=source.width,h=source.height;
+  while(w*2<targetW&&h*2<targetH){
+    const c=document.createElement('canvas');c.width=w*2;c.height=h*2;
+    const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);
+    src=c;w=c.width;h=c.height;
+  }
+  const out=document.createElement('canvas');out.width=targetW;out.height=targetH;
+  const ctx=out.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  ctx.drawImage(src,0,0,targetW,targetH);
+  return out;
+}
+
+async function unsharpMask(canvas,strength,signal,onProgress){
+  if(strength<=0)return canvas;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  const amount=(strength/100)*.32,rows=256,w=canvas.width,h=canvas.height;
+  for(let y=0;y<h;y+=rows){
+    throwIfAborted(signal);
+    const rh=Math.min(rows,h-y),sy=Math.max(0,y-1),ey=Math.min(h,y+rh+1);
+    const src=ctx.getImageData(0,sy,w,ey-sy),out=new ImageData(w,rh);
+    const s=src.data,d=out.data,sh=ey-sy;
+    for(let yy=0;yy<rh;yy++){
+      const gy=y+yy,prev=Math.max(0,gy-1)-sy,next=Math.min(h-1,gy+1)-sy,cur=gy-sy;
+      for(let xx=0;xx<w;xx++){
+        const l=Math.max(0,xx-1),r=Math.min(w-1,xx+1),di=(yy*w+xx)*4;
+        const c=(cur*w+xx)*4,up=(prev*w+xx)*4,dn=(next*w+xx)*4,left=(cur*w+l)*4,right=(cur*w+r)*4;
+        for(let k=0;k<3;k++)d[di+k]=Math.max(0,Math.min(255,s[c+k]*(1+4*amount)-amount*(s[up+k]+s[dn+k]+s[left+k]+s[right+k])));
+        d[di+3]=s[c+3];
+      }
+    }
+    ctx.putImageData(out,0,y);
+    onProgress?.((y+rh)/h);
+    await nextFrame();
+  }
+  return canvas;
+}
+
+async function runClassic(source,targetW,targetH,signal,baseProgress=0){
+  setStep('Resampling with high-quality smoothing…');
+  setProgress(baseProgress+2);await nextFrame();throwIfAborted(signal);
+  const out=classicResize(source,targetW,targetH);
+  if(settings.sharpen>0){
+    setStep('Applying sharpening…');
+    await unsharpMask(out,settings.sharpen,signal,p=>setProgress(baseProgress+5+p*90));
+  }
+  throwIfAborted(signal);
+  return out;
+}
+
+/* ===== AI + ALPHA ENGINE ===== */
+async function restoreAlpha(resultCanvas,sourceCanvas,signal){
+  setStep('Preserving transparency…');
+  const alphaCanvas=classicResize(sourceCanvas,resultCanvas.width,resultCanvas.height);
+  const out=resultCanvas.getContext('2d',{willReadFrequently:true});
+  const ac=alphaCanvas.getContext('2d',{willReadFrequently:true});
+  const w=resultCanvas.width,h=resultCanvas.height,rows=128;
+  for(let y=0;y<h;y+=rows){
+    throwIfAborted(signal);
+    const rh=Math.min(rows,h-y);
+    const color=out.getImageData(0,y,w,rh),alpha=ac.getImageData(0,y,w,rh);
+    for(let i=3;i<color.data.length;i+=4)color.data[i]=alpha.data[i];
+    out.putImageData(color,0,y);
+    setProgress(94+(y+rh)/h*3);
+    await nextFrame();
+  }
+}
+
+async function runAI(signal){
+  await ensureAI(settings.mode==='best');
+  throwIfAborted(signal);
+  const upscaler=getUpscaler(settings.mode,settings.scale);
+  await upscaler.ready; // load persistent model weights outside the temporary tensor scope
+  throwIfAborted(signal);
+  const out=document.createElement('canvas');
+  const totalTiles=Math.max(1,Math.ceil(current.w/64)*Math.ceil(current.h/64));
+  tf.engine().startScope();
+  let tensor=null;
+  try{
+    tensor=await upscaler.upscale(current.canvas,{
+      output:'tensor',patchSize:64,padding:4,awaitNextFrame:true,signal,
+      progress(p){
+        const tile=Math.min(totalTiles,Math.max(1,Math.ceil(p*totalTiles)));
+        setStep(`Upscaling tile ${tile}/${totalTiles}…`);
+        setProgress(5+p*87);
+      }
+    });
+    throwIfAborted(signal);
+    setStep('Rendering your enlarged image…');
+    await tf.browser.toPixels(tensor,out);
+  }finally{
+    tensor?.dispose();
+    tf.engine().endScope();
+  }
+  throwIfAborted(signal);
+  if(current.hasAlpha)await restoreAlpha(out,current.canvas,signal);
+  if($('#aiSharpen').checked&&settings.sharpen>0){
+    setStep('Applying optional AI sharpening…');
+    await unsharpMask(out,settings.sharpen,signal,p=>setProgress(97+p*2));
+  }
+  return out;
+}
+
+/* ===== PROCESS CONTROLLER ===== */
+let running=false,batchRunning=false;
+async function processImage({batchItem=null}={}){
+  if(running||!current.canvas)return null;
+  if(!validateForMode())return null;
+  running=true;hideAutoResize();setToolState('processing');setProgress(0);setStep('Preparing…');
+  $('#upscaleBtn').disabled=true;
+  $('#adB')?.classList.add('ad-highlight');
+  abortController=new AbortController();
+  const signal=abortController.signal;
+  const started=performance.now();
+  const slowTip=setTimeout(()=>{if(running)toast('Tip: Fast AI mode or 2x is much quicker on this device.');},20000);
+  let enforcedClassic=settings.mode==='classic',engine=enforcedClassic?'Classic':(settings.mode==='best'?'Best AI (ESRGAN medium)':'Fast AI (ESRGAN slim)');
+  try{
+    let canvas;
+    if(enforcedClassic){
+      canvas=await runClassic(current.canvas,current.w*settings.scale,current.h*settings.scale,signal);
+    }else{
+      try{canvas=await runAI(signal);}
+      catch(err){
+        if(err.name==='AbortError'||signal.aborted)throw err;
+        console.warn('AI upscale failed; using Classic fallback.',err);
+        toast('AI could not run on this device, so Classic mode was used instead.','');
+        setStep('AI unavailable — switching to Classic…');
+        canvas=await runClassic(current.canvas,current.w*settings.scale,current.h*settings.scale,signal,2);
+        engine='Classic (AI fallback)';
+      }
+    }
+    throwIfAborted(signal);setStep('Encoding your download…');setProgress(99);
+    const result=await buildResult(canvas,engine,performance.now()-started);
+    setProgress(100);
+    if(!batchRunning)showResult(result);
+    else if(batchItem)batchItem.result=result;
+    return result;
+  }catch(err){
+    if(err.name==='AbortError'||signal.aborted){
+      toast('Upscale cancelled. Your settings are still here.');
+      if(!batchRunning)setToolState('settings');
+    }else{
+      console.error(err);
+      toast('The device ran out of memory or lost its graphics context. Try 2x, Fast AI or Classic.','error');
+      if(!batchRunning){
+        setToolState('settings');
+        showAutoResize(current.w,current.h,processImage);
+      }
+      throw err;
+    }
+    return null;
+  }finally{
+    clearTimeout(slowTip);running=false;abortController=null;
+    $('#upscaleBtn').disabled=false;
+    $('#adB')?.classList.remove('ad-highlight');
+  }
+}
+
+$('#upscaleBtn').addEventListener('click',()=>processImage());
+$('#cancelBtn').addEventListener('click',()=>{
+  batchRunning=false;
+  abortController?.abort();
+});
+
+/* ===== EXPORT / RESULT ===== */
+function dataURLtoBlob(dataURL){
+  const parts=dataURL.split(','),mime=(parts[0].match(/:(.*?);/)||[])[1]||'image/png';
+  const raw=atob(parts[1]),arr=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);
+  return new Blob([arr],{type:mime});
+}
+function canvasToBlob(canvas,mime,quality){
+  return new Promise(resolve=>{
+    try{
+      canvas.toBlob(blob=>{
+        if(blob)resolve(blob);
+        else{try{resolve(dataURLtoBlob(canvas.toDataURL(mime,quality)));}catch(e){resolve(null);}}
+      },mime,quality);
+    }catch(_){try{resolve(dataURLtoBlob(canvas.toDataURL(mime,quality)));}catch(e){resolve(null);}}
+  });
+}
+
+async function buildResult(canvas,engine,ms){
+  const mime=settings.fmt==='jpg'?'image/jpeg':settings.fmt==='webp'?'image/webp':'image/png';
+  let encodeCanvas=canvas;
+  if(settings.fmt==='jpg'){
+    encodeCanvas=document.createElement('canvas');encodeCanvas.width=canvas.width;encodeCanvas.height=canvas.height;
+    const x=encodeCanvas.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,canvas.width,canvas.height);x.drawImage(canvas,0,0);
+  }
+  const blob=await canvasToBlob(encodeCanvas,mime,settings.quality/100);
+  if(!blob)throw new Error('The browser could not encode this image.');
+  return {
+    canvas,blob,width:canvas.width,height:canvas.height,engine,ms,
+    originalW:current.originalW,originalH:current.originalH,
+    sourceW:current.w,sourceH:current.h,format:settings.fmt,scale:settings.scale,
+    url:URL.createObjectURL(blob)
+  };
+}
+
+function showResult(result){
+  lastResult=result;
+  const compare=$('#compare');
+  compare.classList.remove('zoom100');$('#zoomBtn').setAttribute('aria-pressed','false');$('#zoomLabel').textContent='100%';
+  $('#imgBefore').style.cssText='';$('#imgAfter').style.cssText='';
+  compare.style.aspectRatio=`${result.width} / ${result.height}`;
+  compare.style.maxHeight='520px';compare.scrollTop=0;compare.scrollLeft=0;
+  $('#imgBefore').src=current.sourceUrl;
+  $('#imgAfter').src=result.url;
+  setCompare(50);
+  $('#statsBox').innerHTML=`
+    <div><span>Original</span><b>${result.originalW} × ${result.originalH}</b></div>
+    <div><span>Upscaled</span><b>${result.width} × ${result.height}</b></div>
+    <div><span>File size</span><b>${fmtBytes(result.blob.size)}</b></div>
+    <div><span>Process time</span><b>${(result.ms/1000).toFixed(1)} s</b></div>
+    <div style="grid-column:1/-1"><span>Engine used</span><b>${result.engine}</b></div>`;
+  $('#iosHint').style.display='none';
+  setToolState('result');
+  const note=result.engine.startsWith('Classic')?'Classic engine':'AI engine';
+  toast(`${note} finished: ${result.width} × ${result.height} px.`,'success');
+}
+
+function safeBaseName(name){return (name||'image').replace(/\.[^.]+$/,'').replace(/[^a-z0-9_-]+/gi,'_').slice(0,80)||'image';}
+function resultFilename(result,name=current.name){
+  let ext=result.format;
+  if(result.blob.type==='image/png')ext='png';
+  else if(result.blob.type==='image/jpeg')ext='jpg';
+  else if(result.blob.type==='image/webp')ext='webp';
+  return `${safeBaseName(name)}_pixelboost_${result.scale}x.${ext}`;
+}
+function downloadResult(result,name=current.name){
+  if(!result)return;
+  const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const a=document.createElement('a');a.href=result.url;
+  if(isIOS||!('download' in a)){
+    a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+    $('#iosHint').style.display='block';toast('Long-press the image in the new tab to save it.');
+  }else{
+    a.download=resultFilename(result,name);document.body.appendChild(a);a.click();a.remove();
+  }
+}
+$('#downloadBtn').addEventListener('click',()=>downloadResult(lastResult));
+
+/* ===== COMPARISON: POINTER, TOUCH, KEYBOARD, ZOOM + PAN ===== */
+const compare=$('#compare'),compareHandle=$('#compareHandle');
+function setCompare(value){
+  value=Math.max(0,Math.min(100,value));
+  $('#afterLayer').style.clipPath=`inset(0 0 0 ${value}%)`;
+  compareHandle.style.left=value+'%';
+  compareHandle.setAttribute('aria-valuenow',String(Math.round(value)));
+}
+let comparePointer=null;
+compare.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;
+  const panning=compare.classList.contains('zoom100')&&e.target!==compareHandle;
+  comparePointer={id:e.pointerId,panning,x:e.clientX,y:e.clientY,sl:compare.scrollLeft,st:compare.scrollTop};
+  compare.setPointerCapture(e.pointerId);
+  if(!panning)moveCompare(e);
+  e.preventDefault();
+});
+function moveCompare(e){const r=compare.getBoundingClientRect();setCompare((e.clientX-r.left)/r.width*100);}
+compare.addEventListener('pointermove',e=>{
+  if(!comparePointer||comparePointer.id!==e.pointerId)return;
+  if(comparePointer.panning){compare.scrollLeft=comparePointer.sl-(e.clientX-comparePointer.x);compare.scrollTop=comparePointer.st-(e.clientY-comparePointer.y);}
+  else moveCompare(e);
+});
+['pointerup','pointercancel'].forEach(ev=>compare.addEventListener(ev,()=>comparePointer=null));
+compareHandle.addEventListener('keydown',e=>{
+  const now=Number(compareHandle.getAttribute('aria-valuenow'));
+  if(e.key==='ArrowLeft'||e.key==='ArrowDown'){setCompare(now-2);e.preventDefault();}
+  if(e.key==='ArrowRight'||e.key==='ArrowUp'){setCompare(now+2);e.preventDefault();}
+  if(e.key==='Home'){setCompare(0);e.preventDefault();}
+  if(e.key==='End'){setCompare(100);e.preventDefault();}
+});
+$('#zoomBtn').addEventListener('click',()=>{
+  if(!lastResult)return;
+  const zoom=!compare.classList.contains('zoom100');
+  compare.classList.toggle('zoom100',zoom);compare.scrollTop=0;compare.scrollLeft=0;
+  $('#zoomBtn').setAttribute('aria-pressed',String(zoom));$('#zoomLabel').textContent=zoom?'Fit':'100%';
+  for(const img of [$('#imgBefore'),$('#imgAfter')]){
+    img.style.width=zoom?lastResult.width+'px':'';img.style.height=zoom?lastResult.height+'px':'';
+  }
+});
+
+/* ===== RESET ===== */
+function resetTool(clearQueue=true){
+  abortController?.abort();batchRunning=false;
+  revokeSource();
+  if(lastResult?.url)URL.revokeObjectURL(lastResult.url);
+  current={file:null,canvas:null,w:0,h:0,hasAlpha:false};lastResult=null;
+  $('#workState').classList.add('hidden');$('#uploadState').classList.remove('hidden');
+  $('#previewThumb').removeAttribute('src');$('#imgBefore').removeAttribute('src');$('#imgAfter').removeAttribute('src');
+  hideAutoResize();setProgress(0);
+  if(clearQueue)clearBatch();
+}
+$('#resetBtn1').addEventListener('click',()=>{resetTool();dropzone.focus();});
+$('#resetBtn2').addEventListener('click',()=>{resetTool();dropzone.focus();});
+
+/* ===== BATCH QUEUE (UP TO 5, SEQUENTIAL) ===== */
+let batchItems=[];
+function clearBatch(){
+  batchItems.forEach(i=>{if(i.result?.url&&i.result!==lastResult)URL.revokeObjectURL(i.result.url);});
+  batchItems=[];$('#batchBox').innerHTML='';$('#batchBox').classList.add('hidden');$('#batchActions').classList.add('hidden');
+}
+async function startBatch(files){
+  if(running)return;
+  clearBatch();revokeSource();
+  $('#uploadState').classList.add('hidden');$('#workState').classList.remove('hidden');
+  $('#batchBox').classList.remove('hidden');$('#batchActions').classList.remove('hidden');
+  batchItems=files.map((file,index)=>{
+    const item={file,index,result:null,status:'Queued'};
+    const row=document.createElement('div');row.className='batch-item';
+    row.innerHTML=`<img alt="Thumbnail ${index+1}"><div class="bi-body"><div class="bi-name"></div><div class="mini-track"><div class="mini-fill"></div></div><div class="bi-status">Queued</div></div>`;
+    const btn=document.createElement('button');btn.className='btn';btn.textContent='Download';btn.disabled=true;
+    btn.addEventListener('click',()=>downloadResult(item.result,item.file.name));row.appendChild(btn);
+    item.row=row;item.fill=$('.mini-fill',row);item.statusEl=$('.bi-status',row);item.button=btn;
+    $('.bi-name',row).textContent=file.name||`Image ${index+1}`;
+    $('#batchBox').appendChild(row);return item;
+  });
+  batchRunning=true;
+  for(const item of batchItems){
+    if(!batchRunning)break;
+    item.status='Loading';item.statusEl.textContent='Loading image…';
+    const ok=await loadSingle(item.file,{keepBatch:true});
+    if(!ok){item.status='Failed';item.statusEl.textContent='Could not read image';continue;}
+    item.row.querySelector('img').src=makeThumb(current.canvas);
+    item.statusEl.textContent='Processing…';
+    const mainObserver=setInterval(()=>{
+      item.fill.style.width=$('#progFill').style.width;
+    },250);
+    try{
+      setToolState('processing');
+      const result=await processImage({batchItem:item});
+      if(result){
+        item.result=result;item.status='Done';item.statusEl.textContent=`Done · ${fmtBytes(result.blob.size)}`;item.fill.style.width='100%';item.button.disabled=false;
+      }else{item.status='Cancelled';item.statusEl.textContent='Cancelled';break;}
+    }catch(_){item.status='Failed';item.statusEl.textContent='Failed — try individually with 2x or Classic';}
+    finally{clearInterval(mainObserver);}
+  }
+  const finished=batchItems.filter(i=>i.result);
+  batchRunning=false;setToolState(finished.length?'result':'settings');
+  if(finished.length){
+    const last=finished[finished.length-1];
+    if(current.canvas&&last.result===lastResult){} // last result is already owned by the queue
+    lastResult=finished[finished.length-1].result;
+    if(finished[finished.length-1]===batchItems.filter(i=>i.result).slice(-1)[0]){
+      // Show the last completed item if it is also the current decoded image.
+      const owner=finished.find(i=>i.result&&i.result.canvas===lastResult.canvas);
+      if(owner&&current.name===owner.file.name)showResult(lastResult);
+      else setToolState('settings');
+    }
+  }
+  toast(`Batch finished: ${finished.length} of ${batchItems.length} images ready.`,finished.length?'success':'');
+}
+$('#downloadAllBtn').addEventListener('click',async()=>{
+  const done=batchItems.filter(i=>i.result);
+  if(!done.length){toast('No completed images to download yet.');return;}
+  for(const item of done){downloadResult(item.result,item.file.name);await new Promise(r=>setTimeout(r,450));}
+});
+
+/* ===================================================================
+   ADSTERRA DELIVERY — isolated iframes, lazy loading, zero-CLS slots
+   =================================================================== */
+function bannerReady(cfg){return !!(ADS.enabled&&cfg&&cfg.key&&cfg.key!=='PASTE_KEY');}
+function scriptReady(src){return !!(ADS.enabled&&src&&src!=='PASTE_FULL_SCRIPT_URL');}
+function collapseAd(slot){
+  const wrap=slot?.closest('.ad-wrap')||slot;
+  if(wrap)wrap.style.display='none';
+  if(slot?.id==='adB')$('.tool-layout').style.gridTemplateColumns='1fr';
+}
+function renderBanner(slot,config){
+  if(!slot||slot.dataset.loaded==='true'||!bannerReady(config))return;
+  slot.dataset.loaded='true';
+  try{
+    const iframe=document.createElement('iframe');
+    iframe.width=config.width;iframe.height=config.height;
+    iframe.setAttribute('frameborder','0');iframe.setAttribute('scrolling','no');
+    iframe.setAttribute('loading','lazy');iframe.title='Advertisement';
+    iframe.style.cssText=`width:${config.width}px;height:${config.height}px;max-width:100%;border:0`;
+    // Each frame owns its atOptions global; simultaneous banners cannot overwrite one another.
+    const atOptions=JSON.stringify({key:config.key,format:'iframe',height:config.height,width:config.width,params:{}});
+    const host=ADS.bannerHost.replace(/\/$/,'');
+    iframe.srcdoc='<!doctype html><html><head><style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}</style></head><body>'+
+      '<script>atOptions='+atOptions+';<\/script>'+
+      '<script src="'+host+'/'+encodeURIComponent(config.key)+'/invoke.js"><\/script></body></html>';
+    slot.replaceChildren(iframe);
+  }catch(err){
+    console.warn('Advertisement failed to render.',err);
+    slot.dataset.loaded='false';
+  }
+}
+function lazyBanner(slotId,config,immediate=false){
+  const slot=document.getElementById(slotId);
+  if(!slot)return;
+  if(!bannerReady(config)){collapseAd(slot);return;}
+  if(immediate){renderBanner(slot,config);return;}
+  if(!('IntersectionObserver' in window)){renderBanner(slot,config);return;}
+  const observer=new IntersectionObserver(entries=>{
+    if(entries.some(e=>e.isIntersecting)){observer.disconnect();renderBanner(slot,config);}
+  },{rootMargin:'200px'});
+  observer.observe(slot);
+}
+function afterLoadIdle(fn){
+  const schedule=()=>('requestIdleCallback' in window)?requestIdleCallback(fn,{timeout:1500}):setTimeout(fn,1500);
+  if(document.readyState==='complete')schedule();else window.addEventListener('load',schedule,{once:true});
+}
+
+// Above-the-fold units wait until the page and tool are usable.
+afterLoadIdle(()=>{
+  const desktop=window.matchMedia('(min-width:768px)').matches;
+  const chosen=desktop?ADS.leaderboard728:ADS.mobile320;
+  const unused=desktop?ADS.mobile320:ADS.leaderboard728;
+  const slot=$('#adA');
+  slot.style.minHeight=chosen.height+'px';slot.style.width=Math.min(chosen.width,innerWidth)+'px';
+  if(bannerReady(chosen))renderBanner(slot,chosen);
+  else if(bannerReady(unused))collapseAd(slot);
+  else collapseAd(slot);
+  lazyBanner('adB',ADS.rect300,true);
+});
+
+// Below-the-fold units load once, shortly before entering the viewport.
+lazyBanner('adD',ADS.banner468);
+
+// Slot E only initialises at 1400px+, preventing hidden mobile impressions.
+(function initSkyscraper(){
+  const query=window.matchMedia('(min-width:1400px)');
+  const setup=()=>{
+    if(!query.matches){collapseAd($('#adE'));return;}
+    if(!bannerReady(ADS.sky160)){collapseAd($('#adE'));return;}
+    $('#adE-wrap').style.display='block';lazyBanner('adE',ADS.sky160);
+  };
+  setup();query.addEventListener?.('change',setup);
+})();
+
+// Slot C: Adsterra Native Banner uses its supplied script and container ID.
+(function initNative(){
+  const slot=$('#adC'),n=ADS.nativeBanner;
+  if(!scriptReady(n.scriptSrc)||!n.containerId||n.containerId==='PASTE_CONTAINER_ID'){collapseAd(slot);return;}
+  const mount=$('#nativeBannerMount');mount.id=n.containerId;
+  const load=()=>{
+    if(slot.dataset.loaded)return;slot.dataset.loaded='true';
+    try{const s=document.createElement('script');s.src=n.scriptSrc;s.async=true;s.dataset.cfasync='false';s.onerror=()=>collapseAd(slot);mount.appendChild(s);}
+    catch(_){collapseAd(slot);}
+  };
+  if(!('IntersectionObserver' in window))load();
+  else{const ob=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){ob.disconnect();load();}},{rootMargin:'200px'});ob.observe(slot);}
+})();
+
+/* ===== AD SLOT F: Social Bar, injected once after load + 3 seconds ===== */
+if(document.readyState==='complete')setTimeout(injectSocialBar,3000);
+else window.addEventListener('load',()=>setTimeout(injectSocialBar,3000),{once:true});
+function injectSocialBar(){
+  if(!scriptReady(ADS.socialBarSrc))return;
+  try{const s=document.createElement('script');s.src=ADS.socialBarSrc;s.async=true;s.onerror=()=>s.remove();document.body.appendChild(s);}catch(_){}
+}
+
+/* ===== AD SLOT G: Optional Popunder, disabled by default =====
+   Recommended Adsterra dashboard frequency cap: 1 per 24 hours per user.
+   Aggressive popunders reduce return visits and can hurt SEO. */
+if(ADS.enabled&&ADS.popunderSrc){
+  window.addEventListener('load',()=>{try{const s=document.createElement('script');s.src=ADS.popunderSrc;s.async=true;document.body.appendChild(s);}catch(_){}},{once:true});
+}
+
+/* ===== AD SLOT H: Optional Smartlink / Direct Link ===== */
+if(ADS.enabled&&ADS.smartlinkUrl){const link=$('#smartlink');link.href=ADS.smartlinkUrl;link.classList.remove('hidden');}
+</script>
+
+<!-- =====================================================================
+     ADSTERRA SETUP GUIDE (read after installing index.html)
+     =====================================================================
+     1. ONE-TIME SETUP
+        In the ADS object in the main script, replace each PASTE_KEY with
+        the key supplied by Adsterra. If Adsterra provides an invoke.js
+        domain different from www.highperformanceformat.com, update
+        ADS.bannerHost to the protocol-relative domain it gives you.
+        Set ADS.enabled=false, or leave a key as PASTE_KEY, to skip and
+        collapse that slot. Keep only the units you intend to display.
+
+     2. SLOT A — BELOW HEADER, ABOVE HERO
+        Adsterra format: Iframe Banner.
+        Create one 728x90 unit and one 320x50 unit.
+        Put the 728x90 key in ADS.leaderboard728.key and the 320x50 key in
+        ADS.mobile320.key. The correct size is chosen from viewport width.
+        Alternatively, replace the content of <div id="adA"> with raw ad
+        code and remove lazy loading for Slot A.
+
+     3. SLOT B — RIGHT OF TOOL ON DESKTOP, BELOW TOOL ON MOBILE
+        Adsterra format: Iframe Banner, 300x250.
+        Paste its key in ADS.rect300.key. No other placement work is needed.
+
+     4. SLOT C — BETWEEN HOW IT WORKS AND FEATURES
+        Adsterra format: Native Banner, responsive/content width.
+        Paste its full invocation script URL in ADS.nativeBanner.scriptSrc
+        and its container ID in ADS.nativeBanner.containerId. Do not paste
+        the .js filename only; use the entire https://.../invoke.js URL.
+
+     5. SLOT D — AFTER USE CASES
+        Adsterra format: Iframe Banner, 468x60.
+        Paste its key in ADS.banner468.key. For 300x250 instead, replace
+        this lazyBanner call with ADS.rect300 and set its ad slot dimensions
+        to width:300px and min-height:250px.
+
+     6. SLOT E — RIGHT GUTTER, 1400PX AND WIDER ONLY
+        Adsterra format: Iframe Banner, 160x600 Skyscraper.
+        Paste its key in ADS.sky160.key. The unit is not loaded below 1400px.
+
+     7. SLOT F — SOCIAL BAR
+        Adsterra format: Social Bar.
+        Paste the complete supplied script URL in ADS.socialBarSrc.
+        It is appended before </body>, after window load plus three seconds.
+
+     8. SLOT G — OPTIONAL POPUNDER, DISABLED BY DEFAULT
+        Adsterra format: Popunder.
+        Paste the full script URL in ADS.popunderSrc only if you want it.
+        Set a 1-per-24-hours frequency cap in the Adsterra dashboard.
+
+     9. SLOT H — OPTIONAL FOOTER DIRECT LINK
+        Adsterra format: Smartlink / Direct Link.
+        Paste its URL in ADS.smartlinkUrl. This reveals the footer text link
+        "Sponsored: Recommended tools". Leave blank to keep it hidden.
+
+    10. BEFORE PUBLISHING
+        Replace https://www.example.com/ everywhere with your real domain,
+        replace both hello@example.com addresses, and upload a real
+        og-image.png. Test with AI and Classic modes, with ads enabled and
+        disabled, and with an ad blocker active.
+     ===================================================================== -->
+</body>
+</html>
